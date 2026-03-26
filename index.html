@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evan Choi — Brand Designer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Inter:wght@300;400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      background: #ffffff;
+      color: #0a0a0a;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ── NAV BAR ── */
+    nav {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 48px);
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 14px 28px;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .nav-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .nav-col:nth-child(3) { align-items: center; }
+    .nav-col:nth-child(4) { align-items: center; }
+    .nav-col:nth-child(5) { align-items: flex-end; }
+
+    .nav-col .line-1 {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+    }
+
+    .nav-col .line-2 {
+      font-size: 11px;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      color: #555;
+    }
+
+    /* Logo column */
+    .nav-logo img {
+      display: block;
+      width: 60%;
+      height: auto;
+    }
+
+    /* Time display */
+    #kr-time {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ── HERO TEXT ── */
+    .hero {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      line-height: 1;
+      padding: 0 40px;
+    }
+
+    /* ── ABOUT SECTION ── */
+    .about {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 28px 80px;
+    }
+
+    .about-inner {
+      width: 100%;
+    }
+
+    .about-label {
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      margin-bottom: 32px;
+      display: block;
+    }
+
+    .about-text {
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: clamp(28px, 3.8vw, 58px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #0a0a0a;
+      text-align: left;
+    }
+
+    .about-line {
+      opacity: 0.2;
+      transition: opacity 0.2s ease;
+    }
+
+    /* ── WORK SECTION ── */
+    .work {
+      padding: 80px 28px 120px;
+    }
+
+    .work-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 80px;
+    }
+
+    /* Row 1: single large image */
+    .work-row-single {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .work-row-single .work-img-wrap {
+      width: 68%;
+    }
+
+    /* Row 2: two images side by side */
+    .work-row-double {
+      display: flex;
+      gap: 28px;
+      align-items: flex-start;
+    }
+
+    .work-row-double .work-item {
+      flex: 1;
+    }
+
+    .work-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+      transform: scale(0.8);
+      transform-origin: center center;
+      transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    .work-img-wrap img.in-view {
+      transform: scale(1);
+    }
+
+    .work-caption {
+      margin-top: 14px;
+      text-align: center;
+    }
+
+    .work-caption .cap-title {
+      font-size: 12px;
+      font-weight: 400;
+      letter-spacing: 0.01em;
+      line-height: 1.6;
+      color: #0a0a0a;
+    }
+
+    .work-caption .cap-title em {
+      font-style: italic;
+    }
+
+    .work-caption .cap-tags {
+      font-size: 12px;
+      font-weight: 300;
+      letter-spacing: 0.01em;
+      line-height: 1.6;
+      color: #555;
+    }
+
+    .hero-line {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: clamp(64px, 9.5vw, 148px);
+      letter-spacing: -0.02em;
+      color: #0a0a0a;
+    }
+
+    .hero-line.italic {
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(56px, 8.5vw, 132px);
+      margin-bottom: 0.05em;
+    }
+
+    .hero-text-wrap {
+      text-align: center;
+      line-height: 1;
+      will-change: filter;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <!-- 1. Logo -->
+    <div class="nav-col nav-logo">
+      <img src="img/logo.png" alt="Evan Choi" />
+    </div>
+
+    <!-- 2. Name -->
+    <div class="nav-col">
+      <span class="line-1">EVAN CHOI</span>
+      <span class="line-2">BRAND DESIGNER</span>
+    </div>
+
+    <!-- 3. Contact -->
+    <div class="nav-col">
+      <span class="line-1">evanchoi.design@gmail.com</span>
+      <span class="line-2">+82 10 2209 7824</span>
+    </div>
+
+    <!-- 4. Instagram -->
+    <div class="nav-col">
+      <span class="line-1">enough__evan</span>
+    </div>
+
+    <!-- 5. Time -->
+    <div class="nav-col">
+      <span id="kr-time" class="line-1">00:00:00</span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <main class="hero">
+    <div class="hero-text-wrap">
+      <p class="hero-line italic">Attenzione!</p>
+      <p class="hero-line">Day/Night Sites</p>
+      <p class="hero-line">023.80-85.67</p>
+      <p class="hero-line">24hr Technology</p>
+    </div>
+  </main>
+
+  <!-- ABOUT -->
+  <section class="about">
+    <div class="about-inner">
+      <span class="about-label">About</span>
+      <p class="about-text">I believe that every product and service has its own unique story and message that it wants to convey. This message can be effectively communicated through branding or UI/UX design. As a brand designer and design storyteller, I am interested in uncovering the most intriguing or significant stories that will captivate customers and conveying them in the most effective and appealing way.</p>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section class="work">
+    <div class="work-grid">
+
+      <!-- 01 — single large -->
+      <div class="work-row-single">
+        <div class="work-img-wrap">
+          <img src="img/01.png" alt="MAPS" />
+          <div class="work-caption">
+            <p class="cap-title"><em>MAPS</em> / Online Shoes Store / 2023</p>
+            <p class="cap-tags">Branding / UX·UI / 3D / Motiongraphic</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 02 + 03 — side by side -->
+      <div class="work-row-double">
+        <div class="work-item">
+          <div class="work-img-wrap">
+            <img src="img/02.png" alt="CJ Onstyle" />
+          </div>
+          <div class="work-caption">
+            <p class="cap-title"><em>CJ Onstyle</em> / Online Shoes Store / 2023</p>
+            <p class="cap-tags">Branding / UX·UI / 3D / Motiongraphic</p>
+          </div>
+        </div>
+        <div class="work-item">
+          <div class="work-img-wrap">
+            <img src="img/03.png" alt="DREAMPLUS" />
+          </div>
+          <div class="work-caption">
+            <p class="cap-title"><em>DREAMPLUS</em> / Online Shoes Store / 2023</p>
+            <p class="cap-tags">Branding / UX·UI / 3D / Motiongraphic</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var hero  = document.querySelector('.hero');
+    var wrap  = document.querySelector('.hero-text-wrap');
+    var lines = Array.from(document.querySelectorAll('.hero-line'));
+    if (!hero || !wrap || !lines.length) return;
+
+    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Offscreen canvas: holds original rendered text — never modified
+    var off    = document.createElement('canvas');
+    var offCtx = off.getContext('2d');
+
+    // Display canvas: overlaid on hero, pointer-events off
+    var can = document.createElement('canvas');
+    var ctx = can.getContext('2d');
+    can.style.cssText = 'position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:1;';
+    hero.appendChild(can);
+
+    // Hide original HTML text — canvas takes over rendering
+    wrap.style.visibility = 'hidden';
+
+    var W = 0, H = 0;
+    var src = null;   // Uint8ClampedArray: original pixels (read-only)
+    var outBuf = null; // pre-allocated output region buffer
+
+    var mx = -9999, my = -9999; // cursor in canvas (DPR-scaled) coords
+    var curStr = 0;             // interpolated strength 0..1
+
+    /* ── Render text to offscreen canvas ── */
+    function renderOff() {
+      if (!W || !H) return;
+      offCtx.clearRect(0, 0, W, H);
+      offCtx.fillStyle = '#0a0a0a';
+      offCtx.textAlign = 'center';
+      offCtx.textBaseline = 'middle';
+      var hr = hero.getBoundingClientRect();
+      lines.forEach(function (line) {
+        var r  = line.getBoundingClientRect();
+        var x  = (r.left - hr.left + r.width  * 0.5) * DPR;
+        var y  = (r.top  - hr.top  + r.height * 0.5) * DPR;
+        var cs = getComputedStyle(line);
+        var fs = parseFloat(cs.fontSize) * DPR;
+        var it = line.classList.contains('italic');
+        offCtx.font = (it ? 'italic 700 ' : '900 ') + fs + "px 'Playfair Display', serif";
+        offCtx.fillText(line.textContent, x, y);
+      });
+      src = new Uint8ClampedArray(offCtx.getImageData(0, 0, W, H).data);
+    }
+
+    function resize() {
+      var r = hero.getBoundingClientRect();
+      W = Math.round(r.width  * DPR);
+      H = Math.round(r.height * DPR);
+      off.width = can.width  = W;
+      off.height = can.height = H;
+      can.style.width  = r.width  + 'px';
+      can.style.height = r.height + 'px';
+      renderOff();
+    }
+
+    document.addEventListener('mousemove', function (e) {
+      var r = hero.getBoundingClientRect();
+      mx = (e.clientX - r.left) * DPR;
+      my = (e.clientY - r.top ) * DPR;
+    });
+    document.addEventListener('mouseleave', function () { mx = -9999; my = -9999; });
+    window.addEventListener('resize', resize);
+
+    /* ── Main render loop ── */
+    function loop(ts) {
+      requestAnimationFrame(loop);
+      if (!src) return;
+
+      var inside = mx > 0 && mx < W && my > 0 && my < H;
+      curStr += ((inside ? 1.0 : 0.0) - curStr) * 0.09;
+
+      // Always draw clean base
+      ctx.clearRect(0, 0, W, H);
+      ctx.drawImage(off, 0, 0);
+      if (curStr < 0.008) return;
+
+      // ── Per-pixel suction displacement ──
+      var R       = Math.round(140 * DPR);   // influence radius
+      var R2      = R * R;
+      var maxPull = 42 * DPR * curStr;       // max displacement in px
+      var time    = ts * 0.001;
+
+      var x0 = Math.max(0, Math.floor(mx - R));
+      var y0 = Math.max(0, Math.floor(my - R));
+      var x1 = Math.min(W, Math.ceil (mx + R));
+      var y1 = Math.min(H, Math.ceil (my + R));
+      var rw = x1 - x0, rh = y1 - y0;
+      if (rw <= 0 || rh <= 0) return;
+
+      var need = rw * rh * 4;
+      if (!outBuf || outBuf.length < need) outBuf = new Uint8ClampedArray(need);
+
+      for (var ly = 0; ly < rh; ly++) {
+        var py = y0 + ly;
+        for (var lx = 0; lx < rw; lx++) {
+          var px = x0 + lx;
+          var dx = mx - px;
+          var dy = my - py;
+          var d2 = dx * dx + dy * dy;
+          var di = (ly * rw + lx) * 4;
+
+          if (d2 < R2 && d2 > 0.01) {
+            var dist = Math.sqrt(d2);
+            var t    = dist / R;
+
+            // Smoothstep: viscous falloff — strongest near cursor, zero at edge
+            var sm   = t * t * (3.0 - 2.0 * t);
+            var s    = (1.0 - sm) * curStr;
+
+            // Organic wobble: slight directional swirl for "melting" texture
+            var angle  = Math.atan2(dy, dx);
+            var wiggle = Math.sin(angle * 3.5 + time * 2.2 + dist * 0.06) * 0.22 * s;
+            var cosW   = Math.cos(angle + wiggle);
+            var sinW   = Math.sin(angle + wiggle);
+
+            // Inverse mapping: sample from position displaced AWAY from cursor
+            // → output looks like pixels are being pulled TOWARD cursor
+            var pull = s * maxPull;
+            var srcX = Math.max(0, Math.min(W - 1, Math.round(px - cosW * pull)));
+            var srcY = Math.max(0, Math.min(H - 1, Math.round(py - sinW * pull)));
+
+            var si = (srcY * W + srcX) * 4;
+            outBuf[di]     = src[si];
+            outBuf[di + 1] = src[si + 1];
+            outBuf[di + 2] = src[si + 2];
+            outBuf[di + 3] = src[si + 3];
+          } else {
+            // Outside radius: copy original pixel unchanged
+            var si2 = (py * W + px) * 4;
+            outBuf[di]     = src[si2];
+            outBuf[di + 1] = src[si2 + 1];
+            outBuf[di + 2] = src[si2 + 2];
+            outBuf[di + 3] = src[si2 + 3];
+          }
+        }
+      }
+
+      ctx.putImageData(new ImageData(outBuf.slice(0, need), rw, rh), x0, y0);
+    }
+
+    document.fonts.ready.then(function () {
+      resize();
+      requestAnimationFrame(loop);
+    });
+  })();
+  </script>
+
+  <script src="js/about.js"></script>
+  <script>
+    function updateKRTime() {
+      const now = new Date();
+      const kr = new Intl.DateTimeFormat('ko-KR', {
+        timeZone: 'Asia/Seoul',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+      }).format(now);
+      document.getElementById('kr-time').textContent = kr;
+    }
+    updateKRTime();
+    setInterval(updateKRTime, 1000);
+  </script>
+
+</body>
+</html>
